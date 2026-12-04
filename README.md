@@ -1,78 +1,64 @@
-<div align="center">
-  <img alt="fish-cdutils" src="./assets/logo.png" height="200" />
-</div>
+![fish-cdutils logo](./assets/logo.png)
 
 # fish-cdutils
 
-Some fish plugins for the `cd` command.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-cdutils
 ```
 
-### Usage
+## Usage
 
-#### `cdup`
+### `cdup`
 
-Change to the parent directory, or a specified number of levels up
+Go up one directory, or the given number of levels.
 
-```shell
-$ pwd
-/home/user/foo/bar
-$ cdup # /home/user/foo
-$ cdup 2 # /home
+```fish
+pwd    # /home/user/foo/bar
+cdup   # /home/user/foo
+cdup 2 # /
 ```
 
-#### `mkcd`
+### `mkcd`
 
-Create a new directory and change into it
+Create a directory, including any missing parents, and change into it.
 
-```shell
-$ pwd
-/home/user
-$ mkcd foo/bar
-$ pwd
-/home/user/foo/bar
+```fish
+mkcd foo/bar
 ```
 
-#### `recd`
+### `recd`
 
-Re-enter the current directory
+Re-enter the current directory. This is useful for triggering hooks again, or when a symlink or directory has been replaced.
 
-```shell
-$ pwd
-/home/user
-$ recd
-/home/user
+```fish
+recd
 ```
 
-Why? Triggering hooks, dealing with symlinks... you'd be surprised
+### `uncd`
 
-#### uncd
+Go back to the previous directory, and remove the one you left from the forward history.
 
-Change to the previous directory and remove history entry
-
-```shell
+```fish
 cd /home/user/foo
 cd bar # /home/user/foo/bar
-uncd # /home/user/foo
+uncd   # /home/user/foo
 ```
 
-#### next + back
+### `back` and `next`
 
-Just aliases for `prevd` and `nextd`
+Aliases for `prevd` and `nextd`.
 
-```shell
+```fish
 cd /home/user/foo
 cd bar
 back # /home/user/foo
 next # /home/user/foo/bar
 ```
 
-### License
+## License
 
 [MIT](./LICENSE)
